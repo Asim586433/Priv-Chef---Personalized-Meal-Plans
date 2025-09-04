@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privé Chef - Personalized Meal Plans</title>
+    <meta name="description" content="Experience restaurant-quality personalized meal plans delivered to your door. Customized by acclaimed chefs and nutritionists.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Base Styles & Variables */
+        :root {
+            --primary: #2c3e50;
+            --secondary: #c8a97e;
+            --accent: #e74c3c;
+            --light: #f9f9f9;
+            --dark: #2c3e50;
+            --gray: #95a5a6;
+            --shadow: 0 5px 15px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            color: var(--dark);
+            background-color: var(--light);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2.5rem;
+            color: var(--primary);
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--secondary);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .btn:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin: 0 15px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+
+        .header-cta {
+            display: flex;
+            align-items: center;
+        }
+
+        .language-toggle {
+            margin-right: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .mobile-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            height: 100vh;
+            color: white;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Founder Section */
+        .founder {
+            background: white;
+        }
+
+        .founder-container {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .founder-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .founder-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .founder-content {
+            flex: 1;
+        }
+
+        .founder-content h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .founder-content p {
+            margin-bottom: 15px;
+            color: #555;
+        }
+
+        .signature {
+            font-family: cursive;
+            font-size: 1.5rem;
+            color: var(--secondary);
+            margin-top: 20px;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background: #f8f9fa;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .testimonial-card i {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 2rem;
+            color: var(--secondary);
+            opacity: 0.2;
+        }
+
+        .testimonial-text {
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+
+        .author-image {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 15px;
+        }
+
+        .author-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .author-details h4 {
+            margin-bottom: 5px;
+        }
+
+        .author-details p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Chef Profile */
+        .chef {
+            background: white;
+        }
+
+        .chef-container {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .chef-content {
+            flex: 1;
+        }
+
+        .chef-content h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .chef-awards {
+            margin: 20px 0;
+        }
+
+        .award {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .award i {
+            color: var(--secondary);
+            margin-right: 10px;
+        }
+
+        .chef-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .chef-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Why Choose Us */
+        .features {
+            background: #f8f9fa;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        /* Pricing */
+        .pricing {
+            background: white;
+        }
+
+        .pricing-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .pricing-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .pricing-header {
+            background: var(--primary);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .pricing-price {
+            font-size: 2.5rem;
+            margin: 15px 0;
+            font-weight: 700;
+        }
+
+        .pricing-price span {
+            font-size: 1rem;
+            font-weight: 400;
+        }
+
+        .pricing-features {
+            padding: 20px;
+        }
+
+        .pricing-features ul {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .pricing-features li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .pricing-features li:last-child {
+            border-bottom: none;
+        }
+
+        .pricing-features li i {
+            color: var(--secondary);
+            margin-right: 10px;
+        }
+
+        .pricing-cta {
+            padding: 20px;
+            text-align: center;
+            background: #f8f9fa;
+        }
+
+        /* Corporate Section */
+        .corporate {
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1555244162-803834f70033?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            color: white;
+            text-align: center;
+        }
+
+        .corporate h2 {
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .corporate p {
+            max-width: 700px;
+            margin: 0 auto 30px;
+            font-size: 1.1rem;
+        }
+
+        /* Form Styles */
+        .form-section {
+            background: #f8f9fa;
+            padding: 80px 0;
+        }
+
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+        }
+
+        .checkbox-group input {
+            margin-right: 10px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-col h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--secondary);
+        }
+
+        .footer-col p {
+            margin-bottom: 15px;
+        }
+
+        .footer-contact li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-contact li i {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            color: white;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+            color: #ddd;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .founder-container, .chef-container {
+                flex-direction: column;
+            }
+            
+            .founder-image, .chef-image {
+                margin-bottom: 30px;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-toggle {
+                display: block;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background: white;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                transition: var(--transition);
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .nav-links li {
+                margin: 15px 0;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        /* Language Support */
+        [lang="ar"] {
+            direction: rtl;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Accordion Styles for FAQs */
+        .accordion {
+            margin-bottom: 20px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .accordion-header {
+            background: var(--primary);
+            color: white;
+            padding: 15px 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .accordion-content {
+            background: white;
+            padding: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+
+        .accordion-content.active {
+            padding: 20px;
+            max-height: 300px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container container">
+            <div class="logo">Privé<span>Chef</span></div>
+            
+            <div class="mobile-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#chef">Our Chef</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            
+            <div class="header-cta">
+                <div class="language-toggle">
+                    <span class="active" data-lang="en">EN</span> | <span data-lang="ar">AR</span>
+                </div>
+                <a href="#contact" class="btn">Leave a Request</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <h1>As customizable as your own private chef.</h1>
+            <p>Experience restaurant-quality meals tailored to your dietary needs and preferences, delivered right to your door.</p>
+            <a href="#contact" class="btn">Leave a Request</a>
+        </div>
+    </section>
+
+    <!-- Founder's Message -->
+    <section class="section founder" id="about">
+        <div class="container founder-container">
+            <div class="founder-image">
+                <img src="https://images.unsplash.com/photo-1566554273541-37a9ca77b91f?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80" alt="Gevork Danielyan - Founder">
+            </div>
+            <div class="founder-content">
+                <h2>Message From Our Founder</h2>
+                <p>At Privé Chef, we believe that nutrition should never come at the expense of flavor. Our journey began with a simple vision: to make restaurant-quality, personalized meals accessible to everyone, regardless of their dietary restrictions or busy schedules.</p>
+                <p>Each meal is crafted with attention to detail, using only the freshest ingredients sourced from local producers. We work closely with nutritionists and culinary experts to ensure that every dish not only tastes incredible but also supports your health and wellness goals.</p>
+                <p class="signature">Gevork Danielyan</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section testimonials">
+        <div class="container">
+            <h2 class="section-title">What Our Clients Say</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-right"></i>
+                    <p class="testimonial-text">Privé Chef has transformed my relationship with food. As someone with multiple dietary restrictions, I finally have delicious meals that I look forward to every day.</p>
+                    <div class="testimonial-author">
+                        <div class="author-image">
+                            <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Sarah M.">
+                        </div>
+                        <div class="author-details">
+                            <h4>Sarah M.</h4>
+                            <p>Client for 1 year</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-right"></i>
+                    <p class="testimonial-text">The convenience and quality are unmatched. I've recommended Privé Chef to all my colleagues - it's the perfect solution for busy professionals.</p>
+                    <div class="testimonial-author">
+                        <div class="author-image">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Ahmed K.">
+                        </div>
+                        <div class="author-details">
+                            <h4>Ahmed K.</h4>
+                            <p>Client for 8 months</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-right"></i>
+                    <p class="testimonial-text">I've tried many meal services, but none compare to the personalization and attention to detail that Privé Chef offers. It truly feels like having a private chef!</p>
+                    <div class="testimonial-author">
+                        <div class="author-image">
+                            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Layla T.">
+                        </div>
+                        <div class="author-details">
+                            <h4>Layla T.</h4>
+                            <p>Client for 2 years</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chef Profile -->
+    <section class="section chef" id="chef">
+        <div class="container chef-container">
+            <div class="chef-content">
+                <h2>Amir Al-Fakhri</h2>
+                <p>Our acclaimed executive chef brings over 15 years of international culinary experience to Privé Chef. Chef Amir's innovative approach to combining nutrition with exquisite flavor has earned him numerous accolades in the culinary world.</p>
+                
+                <div class="chef-awards">
+                    <div class="award">
+                        <i class="fas fa-award"></i>
+                        <span>Chef of the Year, 2020</span>
+                    </div>
+                    <div class="award">
+                        <i class="fas fa-award"></i>
+                        <span>Pride of Culinary Arts, 2019</span>
+                    </div>
+                    <div class="award">
+                        <i class="fas fa-award"></i>
+                        <span>Michelin Star, 2017-2019</span>
+                    </div>
+                </div>
+                
+                <p>Chef Amir believes that food should be both medicine and pleasure, and this philosophy is reflected in every dish he creates for our clients.</p>
+            </div>
+            
+            <div class="chef-image">
+                <img src="https://images.unsplash.com/photo-1583394293214-28ded15ee548?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80" alt="Chef Amir Al-Fakhri">
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="section features">
+        <div class="container">
+            <h2 class="section-title">Why Choose Privé Chef</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Fresh & Health-Conscious</h3>
+                    <p>All our ingredients are locally sourced, organic when possible, and always fresh.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3>Restaurant-Grade Quality</h3>
+                    <p>Experience fine dining at home with meals prepared by our acclaimed chefs.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-clipboard-list"></i>
+                    </div>
+                    <h3>Fully Customizable</h3>
+                    <p>Tailor your menu to your dietary needs, preferences, and wellness goals.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Balanced & Satisfying</h3>
+                    <p>Every meal is nutritionally balanced to keep you satisfied and energized.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="section pricing" id="pricing">
+        <div class="container">
+            <h2 class="section-title">Pricing & Plans</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 50px;">We offer flexible plans to suit your needs. All plans include free consultation with our nutritionists and chefs.</p>
+            
+            <div class="pricing-options">
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Trial Plan</h3>
+                        <div class="pricing-price">AED 490<span>/2 days</span></div>
+                        <p>Perfect for first-time customers</p>
+                    </div>
+                    <div class="pricing-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> 2 meals per day</li>
+                            <li><i class="fas fa-check"></i> Free nutrition consultation</li>
+                            <li><i class="fas fa-check"></i> Basic customization</li>
+                            <li><i class="fas fa-check"></i> Free delivery</li>
+                        </ul>
+                    </div>
+                    <div class="pricing-cta">
+                        <a href="#contact" class="btn">Select Plan</a>
+                    </div>
+                </div>
+                
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Support Plan</h3>
+                        <div class="pricing-price">AED 3,500<span>/week</span></div>
+                        <p>Our most popular option</p>
+                    </div>
+                    <div class="pricing-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> 3 meals per day</li>
+                            <li><i class="fas fa-check"></i> Priority nutrition support</li>
+                            <li><i class="fas fa-check"></i> Full customization</li>
+                            <li><i class="fas fa-check"></i> Free delivery</li>
+                            <li><i class="fas fa-check"></i> Weekly menu adjustment</li>
+                        </ul>
+                    </div>
+                    <div class="pricing-cta">
+                        <a href="#contact" class="btn">Select Plan</a>
+                    </div>
+                </div>
+                
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Privé Option</h3>
+                        <div class="pricing-price">AED 8,800<span>/week</span></div>
+                        <p>Our premium offering</p>
+                    </div>
+                    <div class="pricing-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> 5 meals per day</li>
+                            <li><i class="fas fa-check"></i> 24/7 nutritionist access</li>
+                            <li><i class="fas fa-check"></i> Premium ingredients</li>
+                            <li><i class="fas fa-check"></i> Free delivery</li>
+                            <li><i class="fas fa-check"></i> Daily menu adjustment</li>
+                            <li><i class="fas fa-check"></i> Special dietary support</li>
+                        </ul>
+                    </div>
+                    <div class="pricing-cta">
+                        <a href="#contact" class="btn">Select Plan</a>
+                    </div>
+                </div>
+            </div>
+            
+            <p style="text-align: center;">All prices are inclusive of VAT. Contact us for corporate meal plans and tailored estimates.</p>
+        </div>
+    </section>
+
+    <!-- Corporate Section -->
+    <section class="section corporate">
+        <div class="container">
+            <h2>Corporate Meals & Catering</h2>
+            <p>Impress your team and clients with our premium corporate meal service. We handle everything from daily office lunches to special event catering, with menus designed to boost productivity and satisfaction.</p>
+            <a href="#contact" class="btn">Request Corporate Menu</a>
+        </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section class="form-section" id="contact">
+        <div class="container">
+            <h2 class="section-title">Get Started Today</h2>
+            <div class="form-container">
+                <form id="contact-form">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="communication">Preferred Communication Method</label>
+                        <select id="communication" class="form-control" required>
+                            <option value="">Select an option</option>
+                            <option value="email">Email</option>
+                            <option value="phone">Phone Call</option>
+                            <option value="whatsapp">WhatsApp</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Your Requirements & Preferences</label>
+                        <textarea id="message" class="form-control" required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="consent" required>
+                            <label for="consent">I consent to the privacy policy and terms of service</label>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn" style="width: 100%;">Submit Request</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h3>Privé Chef</h3>
+                    <p>Delivering restaurant-quality, personalized meal plans straight to your door. Experience the luxury of a private chef with the convenience of delivery.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-phone"></i> +971 4 123 4567</li>
+                        <li><i class="fas fa-envelope"></i> info@privechef.ae</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Dubai, UAE</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                        <li><a href="#chef">Our Chef</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Personal Meal Plans</a></li>
+                        <li><a href="#">Family Plans</a></li>
+                        <li><a href="#">Corporate Catering</a></li>
+                        <li><a href="#">Special Events</a></li>
+                        <li><a href="#">Nutrition Consultation</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Privé Chef. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Navigation Toggle
+        const mobileToggle = document.querySelector('.mobile-toggle');
+        const navLinks = document.querySelector('.nav-links');
+        
+        mobileToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileToggle.querySelector('i').classList.toggle('fa-bars');
+            mobileToggle.querySelector('i').classList.toggle('fa-times');
+        });
+        
+        // Language Toggle (Basic Implementation)
+        const languageToggle = document.querySelectorAll('.language-toggle span');
+        const htmlElement = document.documentElement;
+        
+        languageToggle.forEach(toggle => {
+            toggle.addEventListener('click', () => {
+                const lang = toggle.getAttribute('data-lang');
+                htmlElement.setAttribute('lang', lang);
+                htmlElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+                
+                languageToggle.forEach(t => t.classList.remove('active'));
+                toggle.classList.add('active');
+                
+                // In a real implementation, we would switch all text content here
+                alert('Language changed to ' + lang.toUpperCase() + '. In a full implementation, all text would be translated.');
+            });
+        });
+        
+        // Form Submission
+        const contactForm = document.getElementById('contact-form');
+        
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Thank you for your request! We will contact you shortly.');
+            contactForm.reset();
+        });
+        
+        // Smooth Scrolling for Navigation Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    // Close mobile menu if open
+                    navLinks.classList.remove('active');
+                    mobileToggle.querySelector('i').classList.add('fa-bars');
+                    mobileToggle.querySelector('i').classList.remove('fa-times');
+                    
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
